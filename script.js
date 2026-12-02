@@ -4,38 +4,38 @@ const products = [
         name: 'pancha tool',
         url: 'https://github.com/notLurkink/Pancha-tool',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool',
-        avatar: '../firstavatar1.webp',
-        screenshots: ['../info/panchatool.webp'],
+        avatar: 'firstavatar1.webp',
+        screenshots: ['info/panchatool.webp'],
         badge: 'python',
-        directDownload: '../files/panchatool.zip'
+        directDownload: 'files/panchatool.zip'
     },
     {
         key: 'panchaToolSapphire',
         name: 'pancha tool sapphire',
         url: 'https://github.com/notLurkink/Pancha-Tool-sapphire',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool-sapphire',
-        avatar: '../firstavatar8.webp',
-        screenshots: ['../info/panchatoolsapphire.webp'],
+        avatar: 'firstavatar8.webp',
+        screenshots: ['info/panchatoolsapphire.webp'],
         badge: 'python',
-        directDownload: '../files/Pancha_tool_sapphire.zip'
+        directDownload: 'files/Pancha_tool_sapphire.zip'
     },
     {
         key: 'panchaTool2',
         name: 'pancha tool 2',
         url: 'https://github.com/notLurkink/panchatool2',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool-2',
-        avatar: '../firstavatar2.webp',
-        screenshots: ['../info/panchatool2.webp'],
+        avatar: 'firstavatar2.webp',
+        screenshots: ['info/panchatool2.webp'],
         badge: 'c++',
-        directDownload: '../files/panchatool2.exe'
+        directDownload: 'files/panchatool2.exe'
     },
     {
         key: 'panchaTool25',
         name: 'pancha tool 2.5',
         url: 'https://github.com/notLurkink/Pancha-tool-2.5',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool-2.5',
-        avatar: '../firstavatar3.webp',
-        screenshots: ['../info/panchatool2.5.webp'],
+        avatar: 'firstavatar3.webp',
+        screenshots: ['info/panchatool2.5.webp'],
         badge: 'python'
     },
     {
@@ -43,30 +43,30 @@ const products = [
         name: 'pancha tool 3',
         url: 'https://github.com/notLurkink/panchaTool3/releases/tag/panchaCorp',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool-3',
-        avatar: '../firstavatar4.webp',
-        screenshots: ['../info/panchatool3.webp'],
+        avatar: 'firstavatar4.webp',
+        screenshots: ['info/panchatool3.webp'],
         badge: 'python',
-        directDownload: '../files/panchatool3.zip'
+        directDownload: 'files/panchatool3.zip'
     },
     {
         key: 'panchaLauncher',
         name: 'pancha launcher',
         url: 'https://github.com/notLurkink/pancha-launcher',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-launcher',
-        avatar: '../firstavatar5.webp',
-        screenshots: ['../info/panchalauncher.webp'],
+        avatar: 'firstavatar5.webp',
+        screenshots: ['info/panchalauncher.webp'],
         badge: 'c#',
-        directDownload: '../files/Plauncher.zip'
+        directDownload: 'files/Plauncher.zip'
     },
     {
         key: 'kabanlo',
         name: 'kabanlo',
         url: 'https://github.com/notLurkink/kabanlo/releases/tag/kabanlo',
         gitlabUrl: 'https://gitlab.com/lurkink/kabanlo',
-        avatar: '../firstavatar6.webp',
-        screenshots: ['../info/kabanlo.webp'],
+        avatar: 'firstavatar6.webp',
+        screenshots: ['info/kabanlo.webp'],
         badge: 'python',
-        directDownload: '../files/kabanlo.zip'
+        directDownload: 'files/kabanlo.zip'
     }
 ];
 
@@ -181,6 +181,16 @@ function renderProducts() {
             ? `<span class="btn-action soon">${t[p.status] || t.soon}</span>`
             : `<a href="${linkUrl}" target="_blank" class="btn-action">${t.github}</a>`;
 
+        let commentHTML = getProductComment(p);
+        if (p.key === 'kabanlo' && commentHTML && commentHTML.length > 75) {
+            let truncated = commentHTML.slice(0, 75);
+            const lastSpace = truncated.lastIndexOf(' ');
+            if (lastSpace > 0) {
+                truncated = truncated.slice(0, lastSpace);
+            }
+            commentHTML = `${truncated}<a href="#" class="kabanlo-expand" data-index="${index}">...</a>`;
+        }
+
         item.innerHTML = `
             <div class="product-avatar">
                 <img src="${p.avatar}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -190,13 +200,22 @@ function renderProducts() {
                 <div class="product-header">
                     <span class="product-name" data-index="${index}">${p.name}</span>
                 </div>
-                <div class="product-description">${getProductComment(p)}</div>
+                <div class="product-description">${commentHTML}</div>
             </div>
             <div class="product-action">${actionHTML}</div>
         `;
 
         item.querySelector('.product-name').addEventListener('click', () => showProductDetail(index));
         item.querySelector('.product-avatar').addEventListener('click', () => showProductDetail(index));
+        
+        const expandBtn = item.querySelector('.kabanlo-expand');
+        if (expandBtn) {
+            expandBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                showProductDetail(index, false, true);
+            });
+        }
+
         productList.appendChild(item);
     });
 }
@@ -262,7 +281,9 @@ function applyLanguage(lang) {
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (t[key] === undefined) return;
-        if (el.children.length === 0) {
+        if (key === 'welcomeYears') {
+            el.innerHTML = t[key];
+        } else if (el.children.length === 0) {
             el.textContent = t[key];
         } else {
             const target = el.querySelector('span');
@@ -344,7 +365,7 @@ function showPage(pageId) {
     window.scrollTo(0, 0);
 }
 
-function showProductDetail(index, silent) {
+function showProductDetail(index, silent, scrollToDesc = false) {
     const p = products[index];
     if (!p) return;
 
@@ -491,7 +512,7 @@ function showProductDetail(index, silent) {
                 shot.onerror = function () {
                     if (this.dataset.isMissing === '1') return;
                     this.dataset.isMissing = '1';
-                    this.src = '../info/missing.webp';
+                    this.src = 'info/missing.webp';
                     wrapper.classList.add('missing');
                 };
 
@@ -503,7 +524,7 @@ function showProductDetail(index, silent) {
             wrapper.className = 'screenshot-wrapper missing';
 
             const shot = document.createElement('img');
-            shot.src = '../info/missing.webp';
+            shot.src = 'info/missing.webp';
             shot.alt = p.name;
             shot.className = 'detail-screenshot';
             shot.dataset.isMissing = '1';
@@ -539,6 +560,15 @@ function showProductDetail(index, silent) {
 
     localStorage.setItem('currentPage', 'productDetail');
     localStorage.setItem('currentProduct', index);
+
+    if (scrollToDesc) {
+        setTimeout(() => {
+            const fullDescEl = document.getElementById('detailFullDesc');
+            if (fullDescEl) {
+                fullDescEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }, 150);
+    }
 }
 
 document.querySelectorAll('.sidebar-menu .menu-item').forEach(item => {

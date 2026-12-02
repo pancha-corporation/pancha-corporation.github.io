@@ -10,6 +10,18 @@
     <link rel="icon" type="image/webp" href="/avatar2.webp" />
 
     <style>
+        :root {
+            --brand-size: 1.12rem;
+            --desc-size: 1.32rem;
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --brand-size: 1.08rem;
+                --desc-size: 1.2rem;
+            }
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -28,47 +40,61 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1.4rem;
             text-align: center;
             max-width: 440px;
             width: 100%;
             margin: auto;
         }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 2.5rem; 
+        }
+
         .err-avatar {
-            width: 96px;
-            height: 96px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             object-fit: cover;
             background: #0d0d0d;
             display: block;
         }
-        .err-title {
-            font-size: 1.45rem;
+
+        .err-brand-text {
+            font-size: var(--brand-size);
             font-weight: 700;
+            line-height: 1.1;
+            text-align: left;
             letter-spacing: -0.3px;
         }
-        .err-code {
-            font-size: 3.4rem;
-            font-weight: 800;
-            letter-spacing: -1.5px;
-            line-height: 1;
-            color: #ffffff;
-        }
+        
         .err-desc {
-            font-size: 1rem;
-            color: #8a8a8a;
-            line-height: 1.55;
-            font-weight: 400;
+            font-size: var(--desc-size);
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            line-height: 1.1;
+            color: #ffffff;
+            margin-bottom: 2rem;
         }
+
         .timer-circle {
             position: relative;
-            width: 64px;
-            height: 64px;
+            width: 58px;
+            height: 58px;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: default;
-            margin-top: 1rem;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+            margin-bottom: 2rem;
+        }
+        .timer-circle:focus-visible {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
         }
         .timer-circle svg {
             position: absolute;
@@ -93,11 +119,13 @@
             transition: stroke-dashoffset 1s linear;
         }
         .timer-text {
-            font-size: 1.4rem;
+            font-size: 1.25rem;
             font-weight: 800;
             color: #ffffff;
             z-index: 1;
+            pointer-events: none;
         }
+        
         .timer-circle::after {
             content: attr(data-tooltip);
             position: absolute;
@@ -117,40 +145,47 @@
             transition: opacity 0.25s ease;
             will-change: opacity;
         }
-        .timer-circle:hover::after {
+        
+        .timer-circle:hover::after,
+        .timer-circle:focus-visible::after {
             opacity: 1;
         }
+
         @media (max-width: 480px) {
+            .header-logo {
+                margin-bottom: 2rem;
+            }
             .err-avatar {
-                width: 76px;
-                height: 76px;
-            }
-            .err-title {
-                font-size: 1.2rem;
-            }
-            .err-code {
-                font-size: 2.6rem;
+                width: 40px;
+                height: 40px;
             }
             .err-desc {
-                font-size: 0.92rem;
+                margin-bottom: 1.5rem;
             }
             .timer-circle {
-                width: 56px;
-                height: 56px;
+                width: 50px;
+                height: 50px;
             }
             .timer-text {
-                font-size: 1.2rem;
+                font-size: 1.1rem;
+            }
+            .timer-circle::after {
+                opacity: 1;
             }
         }
     </style>
 </head>
 <body>
     <div class="err-wrap">
-        <img src="/avatar2.webp" alt="Pancha" class="err-avatar" onerror="this.style.display='none';">
-        <div class="err-title">Pancha corporation</div>
-        <div class="err-code">404</div>
+        
+        <div class="header-logo">
+            <img src="/avatar2.webp" alt="Pancha" class="err-avatar" onerror="this.style.display='none';">
+            <div class="err-brand-text">Pancha<br>corporation</div>
+        </div>
+        
         <div class="err-desc" id="errDesc">Page not found.</div>
-        <div class="timer-circle" id="timerCircle">
+        
+        <div class="timer-circle" id="timerCircle" role="button" tabindex="0" aria-label="Go back">
             <svg viewBox="0 0 100 100">
                 <circle class="timer-bg" cx="50" cy="50" r="45" />
                 <circle class="timer-progress" cx="50" cy="50" r="45" />
@@ -203,6 +238,23 @@
                 const offset = circumference - (timeLeft / totalTime) * circumference;
                 timerProgress.style.strokeDashoffset = offset;
             }, 1000);
+
+            function goBack() {
+                clearInterval(interval);
+                if (window.history.length > 1) {
+                    window.history.back();
+                } else {
+                    window.location.href = '/';
+                }
+            }
+
+            timerCircle.addEventListener('click', goBack);
+            timerCircle.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    goBack();
+                }
+            });
         })();
     </script>
 </body>
