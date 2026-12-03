@@ -1,5 +1,5 @@
 const CACHE_NAME = 'pancha-offline-v5';
-const ASSETS = ['error/index.html', 'avatar2.webp'];
+const ASSETS = ['error/index.html', 'siteicon.webp'];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(

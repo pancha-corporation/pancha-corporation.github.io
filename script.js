@@ -4,7 +4,7 @@ const products = [
         name: 'pancha tool',
         url: 'https://github.com/notLurkink/Pancha-tool',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool',
-        avatar: 'firstavatar1.webp',
+        avatar: 'productsicons/panchatoolavatar.webp',
         screenshots: ['info/panchatool.webp'],
         badge: 'python',
         directDownload: 'files/panchatool.zip'
@@ -14,7 +14,7 @@ const products = [
         name: 'pancha tool sapphire',
         url: 'https://github.com/notLurkink/Pancha-Tool-sapphire',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool-sapphire',
-        avatar: 'firstavatar8.webp',
+        avatar: 'productsicons/panchatoolsapphireavatar.webp',
         screenshots: ['info/panchatoolsapphire.webp'],
         badge: 'python',
         directDownload: 'files/Pancha_tool_sapphire.zip'
@@ -24,7 +24,7 @@ const products = [
         name: 'pancha tool 2',
         url: 'https://github.com/notLurkink/panchatool2',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool-2',
-        avatar: 'firstavatar2.webp',
+        avatar: 'productsicons/panchatool2avatar.webp',
         screenshots: ['info/panchatool2.webp'],
         badge: 'c++',
         directDownload: 'files/panchatool2.exe'
@@ -34,7 +34,7 @@ const products = [
         name: 'pancha tool 2.5',
         url: 'https://github.com/notLurkink/Pancha-tool-2.5',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool-2.5',
-        avatar: 'firstavatar3.webp',
+        avatar: 'productsicons/panchatool25avatar.webp',
         screenshots: ['info/panchatool2.5.webp'],
         badge: 'python'
     },
@@ -43,7 +43,7 @@ const products = [
         name: 'pancha tool 3',
         url: 'https://github.com/notLurkink/panchaTool3/releases/tag/panchaCorp',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool-3',
-        avatar: 'firstavatar4.webp',
+        avatar: 'productsicons/panchatool3avatar.webp',
         screenshots: ['info/panchatool3.webp'],
         badge: 'python',
         directDownload: 'files/panchatool3.zip'
@@ -53,7 +53,7 @@ const products = [
         name: 'pancha launcher',
         url: 'https://github.com/notLurkink/pancha-launcher',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-launcher',
-        avatar: 'firstavatar5.webp',
+        avatar: 'productsicons/panchalauncheravatar.webp',
         screenshots: ['info/panchalauncher.webp'],
         badge: 'c#',
         directDownload: 'files/Plauncher.zip'
@@ -63,7 +63,7 @@ const products = [
         name: 'kabanlo',
         url: 'https://github.com/notLurkink/kabanlo/releases/tag/kabanlo',
         gitlabUrl: 'https://gitlab.com/lurkink/kabanlo',
-        avatar: 'firstavatar6.webp',
+        avatar: 'productsicons/kabanloavatar.webp',
         screenshots: ['info/kabanlo.webp'],
         badge: 'python',
         directDownload: 'files/kabanlo.zip'
