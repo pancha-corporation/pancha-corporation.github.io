@@ -22,8 +22,8 @@
 
 .snowflake-inner {
     display: block;
-    color: #ffffff;
-    text-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
+    color: #eaf4ff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
     will-change: transform;
     animation-name: snow-sway;
     animation-timing-function: ease-in-out;
@@ -51,8 +51,8 @@
 }
 
 body.light .snowflake-inner {
-    color: #9aa7b8;
-    text-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+    color: #c0d0e0;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
 }
 
 @media (prefers-reduced-motion: reduce) {
