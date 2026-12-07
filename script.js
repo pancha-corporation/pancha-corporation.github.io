@@ -613,11 +613,35 @@ document.querySelectorAll('.changelog-card').forEach(card => {
 
     const toggle = function (e) {
         if (e) e.stopPropagation();
-        const isOpen = log.classList.toggle('open');
-        item.classList.toggle('is-open', isOpen);
-        setLabel(isOpen ? translations[currentLang].close : translations[currentLang].info);
+        const isOpening = !log.classList.contains('open');
 
-        if (!isOpen) {
+        document.querySelectorAll('.changelog-item').forEach(otherItem => {
+            if (otherItem !== item) {
+                otherItem.classList.remove('is-open');
+                const otherLog = otherItem.querySelector('.changelog-log');
+                if (otherLog) otherLog.classList.remove('open');
+                
+                otherItem.querySelectorAll('.log-list-wrap').forEach(wrap => {
+                    wrap.classList.remove('open');
+                    if (wrap.previousElementSibling) {
+                        wrap.previousElementSibling.classList.remove('active');
+                    }
+                });
+
+                const otherBtn = otherItem.querySelector('.changelog-toggle-btn');
+                if (otherBtn) {
+                    const otherTextSpan = otherBtn.querySelector('.halloween-btn-text');
+                    if (otherTextSpan) otherTextSpan.textContent = translations[currentLang].info;
+                    else otherBtn.textContent = translations[currentLang].info;
+                }
+            }
+        });
+
+        log.classList.toggle('open', isOpening);
+        item.classList.toggle('is-open', isOpening);
+        setLabel(isOpening ? translations[currentLang].close : translations[currentLang].info);
+
+        if (!isOpening) {
             item.querySelectorAll('.log-list-wrap').forEach(wrap => {
                 wrap.classList.remove('open');
                 if (wrap.previousElementSibling) {
