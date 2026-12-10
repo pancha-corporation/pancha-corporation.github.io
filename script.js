@@ -664,9 +664,23 @@ document.querySelectorAll('.changelog-date-header').forEach(header => {
     header.addEventListener('click', function() {
         const currentWrap = this.nextElementSibling;
         if (!currentWrap) return;
-        
-        currentWrap.classList.toggle('open');
-        this.classList.toggle('active');
+
+        const isCurrentlyOpen = currentWrap.classList.contains('open');
+        const logInner = this.closest('.changelog-log-inner');
+
+        if (logInner) {
+            logInner.querySelectorAll('.log-list-wrap').forEach(wrap => {
+                wrap.classList.remove('open');
+                if (wrap.previousElementSibling) {
+                    wrap.previousElementSibling.classList.remove('active');
+                }
+            });
+        }
+
+        if (!isCurrentlyOpen) {
+            currentWrap.classList.add('open');
+            this.classList.add('active');
+        }
     });
 });
 
