@@ -31,6 +31,7 @@ const translations = {
         siteUpdate: 'site update',
         launcherUpdate: 'pancha launcher update',
         tool25Update: 'pancha tool 2.5 update',
+ 
         info: 'info',
         close: 'close',
         founded: 'Founded:',
@@ -71,6 +72,8 @@ const translations = {
         log15_3: 'fixed - text size',
         log15_4: 'added - text hiding',
         log15_5: 'reworked - 404 page',
+        log15_6: 'added - pancha tool 3+ (preview)',
+        log15_7: 'fixed - some issues with white theme',
         launcher_log1: 'fixed - download issue',
         launcher_log2: 'fixed - issues with changelog',
         launcher_log3: 'fixed - issues with python checks',
@@ -114,7 +117,6 @@ const translations = {
         log14_11: 'removed - halloween theme',
         log14_12: 'added - preload manager',
         log14_13: 'All products have been temporarily moved to GitLab, GitHub will also become available again soon.',
-        log14_14: 'removed - panchality',
         log14_15: 'improved - image viewer (lightbox)',
         log14_16: 'added - ability to open info by clicking on site update',
         log14_17: 'fixed - font issues',
@@ -130,6 +132,7 @@ const translations = {
             panchaTool2: 'A lost version of Pancha Tool that has been restored.',
             panchaTool25: 'An intermediate version before the great pancha tool 3.',
             panchaTool3: 'The final? version of pancha tools.',
+            panchaTool3Plus: 'Shock value, hacking and pancha.',
             kabanlo: 'The best utility on the market for counting pigs, no analogues. Sold on the darknet for $30,000,000, but in PanchaLoader it comes in the basic package thanks to our connections.'
         },
         productReleaseDates: {
@@ -139,6 +142,7 @@ const translations = {
             panchaTool2: 'December 18, 2025',
             panchaTool25: 'November 18, 2024',
             panchaTool3: 'February 20, 2026',
+            panchaTool3Plus: '2027',
             kabanlo: 'July 23, 2026'
         }
     },
@@ -214,6 +218,8 @@ const translations = {
         log15_3: 'исправлено - размер текста',
         log15_4: 'добавлено - скрытие текста',
         log15_5: 'переработано - 404 страница',
+        log15_6: 'добавлено - pancha tool 3+ (превью)',
+        log15_7: 'исправлено - некоторые проблемы со светлой темой',
         launcher_log1: 'исправлено - проблема со скачиванием',
         launcher_log2: 'исправлено - проблемы с ченджлогом',
         launcher_log3: 'исправлено - проблемы с проверками python',
@@ -257,7 +263,6 @@ const translations = {
         log14_11: 'удалено - хэллоуинская тема',
         log14_12: 'добавлено - менеджер прелоадера',
         log14_13: 'Все продукты временно перенесены на GitLab, GitHub также скоро снова станет доступен.',
-        log14_14: 'удалено - panchality',
         log14_15: 'улучшено - просмотрщик изображений (лайтбокс)',
         log14_16: 'добавлено - возможность открывать инфо при нажатии на site update',
         log14_17: 'исправлено - проблемы со шрифтом',
@@ -273,6 +278,7 @@ const translations = {
             panchaTool2: 'Потерянная версия Pancha Tool, которая была восстановлена.',
             panchaTool25: 'Промежуточная версия перед великим pancha tool 3.',
             panchaTool3: 'Финальная? версия pancha tools.',
+            panchaTool3Plus: 'Эпатаж, хакерство и панча.',
             kabanlo: 'Лучшая утилита на рынке для подсчёта свиней, аналогов нет. Продаётся в даркнете за $30,000,000, но в PanchaLoader идёт в базовом пакете благодаря нашим связям.'
         },
         productReleaseDates: {
@@ -282,6 +288,7 @@ const translations = {
             panchaTool2: '18 декабря 2025',
             panchaTool25: '18 ноября 2024',
             panchaTool3: '20 февраля 2026',
+            panchaTool3Plus: '2027',
             kabanlo: '23 июля 2026'
         }
     }

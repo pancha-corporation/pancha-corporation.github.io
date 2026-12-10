@@ -49,6 +49,16 @@ const products = [
         directDownload: 'files/panchatool3.zip'
     },
     {
+        key: 'panchaTool3Plus',
+        name: 'pancha tool 3+',
+        url: '#',
+        gitlabUrl: '#',
+        avatar: 'productsicons/panchatool3plusavatar.webp',
+        screenshots: ['othericons/notfound.webp'],
+        badge: 'c++',
+        soon: true
+    },
+    {
         key: 'panchaLauncher',
         name: 'pancha launcher',
         url: 'https://github.com/notLurkink/pancha-launcher',
@@ -149,8 +159,7 @@ function getBadgeIcon(badge) {
     const icons = {
         python: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.11-3.402 3.348-3.402h5.765s3.235.052 3.235-3.127V3.243S18.307 0 11.914 0zM8.72 1.868a1.053 1.053 0 1 1 0 2.106 1.053 1.053 0 0 1 0-2.106z"/><path d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.11 3.402-3.348 3.402H9.454s-3.235-.052-3.235 3.127v5.29S5.693 24 12.086 24zm3.194-1.868a1.053 1.053 0 1 1 0-2.106 1.053 1.053 0 0 1 0 2.106z"/></svg>`,
         'c++': `<span class="badge-lang">C<sup>++</sup></span>`,
-        'c#': `<span class="badge-lang">C<sup>#</sup></span>`,
-        java: `<span class="badge-stack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5c-.6 1 .6 1.5 0 2.5s.6 1.5 0 2.5"/><path d="M12.5 3.5c-.6 1 .6 1.5 0 2.5s.6 1.5 0 2.5"/><path d="M16 3.5c-.6 1 .6 1.5 0 2.5s.6 1.5 0 2.5"/><path d="M4.5 9.5h13v3a4 4 0 0 1-4 4h-5a4 4 0 0 1-4-4z"/><path d="M17.5 11h1.2a2.3 2.3 0 0 1 0 4.6h-1.2"/><path d="M3 19.5h16"/></svg><span class="badge-stack-label">java</span></span>`
+        'c#': `<span class="badge-lang">C<sup>#</sup></span>`
     };
     return icons[badge] || null;
 }
@@ -178,7 +187,7 @@ function renderProducts() {
 
         const linkUrl = p.gitlabUrl || p.url || '#';
         const actionHTML = p.soon
-            ? `<span class="btn-action soon">${t[p.status] || t.soon}</span>`
+            ? `<span class="btn-action disabled">${t.github}</span>`
             : `<a href="${linkUrl}" target="_blank" class="btn-action">${t.github}</a>`;
 
         let commentHTML = getProductComment(p);
@@ -424,20 +433,23 @@ function showProductDetail(index, silent, scrollToDesc = false) {
     }
 
     const linkUrl = p.gitlabUrl || p.url;
-    const hasGithub = !!(linkUrl && !p.soon);
+    const hasGithub = !!linkUrl;
     const hasDirectUrl = !!getDirectDownloadUrl(p);
-    const hasLua = !!p.luaApi;
 
     const showGithub = hasGithub;
-    const showLua = hasLua;
 
     const githubBtn = document.getElementById('detailGithubBtn');
     if (githubBtn) {
         if (showGithub) {
-            githubBtn.href = linkUrl;
-            githubBtn.classList.remove('disabled');
-            githubBtn.removeAttribute('aria-disabled');
+            githubBtn.href = p.soon ? '#' : linkUrl;
             githubBtn.style.display = '';
+            if (p.soon) {
+                githubBtn.classList.add('disabled');
+                githubBtn.setAttribute('aria-disabled', 'true');
+            } else {
+                githubBtn.classList.remove('disabled');
+                githubBtn.removeAttribute('aria-disabled');
+            }
         } else {
             githubBtn.href = '#';
             githubBtn.classList.add('disabled');
@@ -460,30 +472,9 @@ function showProductDetail(index, silent, scrollToDesc = false) {
         }
     }
 
-    const luaApiBtn = document.getElementById('detailLuaApiBtn');
-    if (luaApiBtn) {
-        if (showLua) {
-            luaApiBtn.style.display = '';
-            if (p.soon) {
-                luaApiBtn.href = '#';
-                luaApiBtn.classList.add('disabled');
-                luaApiBtn.setAttribute('aria-disabled', 'true');
-            } else {
-                luaApiBtn.href = p.luaApi;
-                luaApiBtn.classList.remove('disabled');
-                luaApiBtn.removeAttribute('aria-disabled');
-            }
-        } else {
-            luaApiBtn.href = '#';
-            luaApiBtn.classList.add('disabled');
-            luaApiBtn.setAttribute('aria-disabled', 'true');
-            luaApiBtn.style.display = 'none';
-        }
-    }
-
     const actionsBlock = document.getElementById('detailActionsBlock');
     if (actionsBlock) {
-        actionsBlock.style.display = (showGithub || showLua || downloadBtn) ? '' : 'none';
+        actionsBlock.style.display = (showGithub || hasDirectUrl) ? '' : 'none';
     }
 
     const screenshotsBlock = document.getElementById('detailScreenshotsBlock');
@@ -492,6 +483,8 @@ function showProductDetail(index, silent, scrollToDesc = false) {
         screenshotsEl.innerHTML = '';
 
         const hasScreenshots = p.screenshots && p.screenshots.length;
+        const isDark = !document.body.classList.contains('light');
+        const notfoundSrc = isDark ? 'othericons/notfoundB.webp' : 'othericons/notfoundW.webp';
 
         if (hasScreenshots) {
             p.screenshots.forEach(src => {
@@ -499,15 +492,24 @@ function showProductDetail(index, silent, scrollToDesc = false) {
                 wrapper.className = 'screenshot-wrapper';
 
                 const shot = document.createElement('img');
-                shot.src = src;
+                let actualSrc = src.includes('notfound') ? notfoundSrc : src;
+                
+                shot.src = actualSrc;
                 shot.alt = p.name;
                 shot.className = 'detail-screenshot';
-                shot.dataset.realSrc = src;
+                shot.dataset.realSrc = actualSrc;
 
-                wrapper.addEventListener('click', () => {
-                    if (shot.dataset.isMissing === '1') return;
-                    window.openLightbox(shot.dataset.realSrc, p.name);
-                });
+                const isNotFound = actualSrc.includes('notfound');
+                
+                if (isNotFound) {
+                    wrapper.classList.add('no-zoom');
+                    wrapper.style.cursor = 'default';
+                } else {
+                    wrapper.addEventListener('click', () => {
+                        if (shot.dataset.isMissing === '1') return;
+                        window.openLightbox(shot.dataset.realSrc, p.name);
+                    });
+                }
 
                 shot.onerror = function () {
                     if (this.dataset.isMissing === '1') return;
@@ -521,12 +523,14 @@ function showProductDetail(index, silent, scrollToDesc = false) {
             });
         } else {
             const wrapper = document.createElement('div');
-            wrapper.className = 'screenshot-wrapper missing';
+            wrapper.className = 'screenshot-wrapper missing no-zoom';
+            wrapper.style.cursor = 'default';
 
             const shot = document.createElement('img');
-            shot.src = 'info/missing.webp';
+            shot.src = notfoundSrc;
             shot.alt = p.name;
             shot.className = 'detail-screenshot';
+            shot.dataset.realSrc = notfoundSrc;
             shot.dataset.isMissing = '1';
             
             wrapper.appendChild(shot);
@@ -660,20 +664,9 @@ document.querySelectorAll('.changelog-date-header').forEach(header => {
     header.addEventListener('click', function() {
         const currentWrap = this.nextElementSibling;
         if (!currentWrap) return;
-
-        const isCurrentlyOpen = currentWrap.classList.contains('open');
-
-        document.querySelectorAll('.log-list-wrap').forEach(wrap => {
-            wrap.classList.remove('open');
-            if (wrap.previousElementSibling) {
-                wrap.previousElementSibling.classList.remove('active');
-            }
-        });
-
-        if (!isCurrentlyOpen) {
-            currentWrap.classList.add('open');
-            this.classList.add('active');
-        }
+        
+        currentWrap.classList.toggle('open');
+        this.classList.toggle('active');
     });
 });
 
@@ -747,6 +740,16 @@ function applyTheme(theme) {
         if (themeToggle) themeToggle.innerHTML = sunIcon;
     }
     localStorage.setItem('theme', theme);
+
+    const isDark = theme !== 'light';
+    const notfoundSrc = isDark ? 'othericons/notfoundB.webp' : 'othericons/notfoundW.webp';
+
+    document.querySelectorAll('.detail-screenshot').forEach(img => {
+        if (img.dataset.realSrc && img.dataset.realSrc.includes('notfound')) {
+            img.src = notfoundSrc;
+            img.dataset.realSrc = notfoundSrc;
+        }
+    });
 }
 
 if (themeToggle) {

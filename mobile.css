@@ -158,6 +158,21 @@
         background: #e5e7eb;
     }
 
+    .contact-row {
+        gap: 0.5rem;
+    }
+
+    .contact-open-btn,
+    .changelog-toggle-btn {
+        padding: 0.35rem 0.85rem;
+        font-size: 0.75rem;
+        min-width: auto;
+    }
+
+    .contact-value {
+        word-break: break-word;
+    }
+
     .btn-action,
     .changelog-toggle-btn,
     .changelog-toggle-btn-halloween,
