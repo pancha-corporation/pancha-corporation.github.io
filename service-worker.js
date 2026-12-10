@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pancha-offline-v5';
+const CACHE_NAME = 'pancha-offline-v6';
 const ASSETS = ['error/index.html', 'siteicon.webp'];
 
 self.addEventListener('install', (event) => {
@@ -24,6 +24,12 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
     const req = event.request;
+    const url = new URL(req.url);
+
+    if (req.mode === 'navigate' && url.pathname === '/robots.txt') {
+        event.respondWith(Response.redirect('/', 302));
+        return;
+    }
 
     if (req.mode === 'navigate') {
         event.respondWith(
