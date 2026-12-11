@@ -80,46 +80,6 @@ const products = [
     }
 ];
 
-const preloader = document.getElementById('preloader');
-
-if (preloader) {
-    document.body.style.overflow = 'hidden';
-    
-    const imagesToLoad = [];
-    products.forEach(p => {
-        if (p.avatar) imagesToLoad.push(p.avatar);
-        if (p.screenshots) imagesToLoad.push(...p.screenshots);
-    });
-    
-    const uniqueImages = [...new Set(imagesToLoad)];
-    let loadedCount = 0;
-
-    if (uniqueImages.length === 0) {
-        hidePreloader();
-    } else {
-        uniqueImages.forEach(src => {
-            const img = new Image();
-            img.onload = img.onerror = () => {
-                loadedCount++;
-                if (loadedCount === uniqueImages.length) {
-                    hidePreloader();
-                }
-            };
-            img.src = src;
-        });
-    }
-
-    function hidePreloader() {
-        setTimeout(() => {
-            preloader.style.opacity = '0';
-            document.body.style.overflow = '';
-            setTimeout(() => {
-                preloader.style.display = 'none';
-            }, 120);
-        }, 400);
-    }
-}
-
 let currentLang = localStorage.getItem('lang') || 'en';
 let currentProductIndex = 0;
 let currentPageId = null;
