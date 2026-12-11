@@ -954,3 +954,31 @@ body.light .toast-icon {
 .detail-screenshots-block {
     margin-bottom: 2.2rem;
 }
+
+.preloader-skip-btn {
+    position: absolute;
+    bottom: 2rem;
+    background: transparent;
+    border: none;
+    color: #8a8a8a;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    transition: color 0.25s ease, opacity 0.4s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.preloader-skip-btn:hover {
+    color: #ffffff;
+}
+
+body.light .preloader-skip-btn {
+    color: #6b6b6b;
+}
+
+body.light .preloader-skip-btn:hover {
+    color: #1a1c22;
+}

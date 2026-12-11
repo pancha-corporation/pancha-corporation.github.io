@@ -162,7 +162,7 @@ function renderProducts() {
 
         item.innerHTML = `
             <div class="product-avatar">
-                <img src="${p.avatar}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <img src="${p.avatar}" alt="${p.name}" data-retries="0">
                 <div class="avatar-placeholder" style="display:none;">P</div>
             </div>
             <div class="product-info">
@@ -173,6 +173,24 @@ function renderProducts() {
             </div>
             <div class="product-action">${actionHTML}</div>
         `;
+
+        const avatarImg = item.querySelector('.product-avatar img');
+        if (avatarImg) {
+            avatarImg.onerror = function () {
+                let retries = parseInt(this.dataset.retries || '0', 10);
+                if (retries < 3) {
+                    this.dataset.retries = retries + 1;
+                    setTimeout(() => {
+                        this.src = p.avatar + '?retry=' + retries;
+                    }, 1000);
+                } else {
+                    this.style.display = 'none';
+                    if (this.nextElementSibling) {
+                        this.nextElementSibling.style.display = 'flex';
+                    }
+                }
+            };
+        }
 
         item.querySelector('.product-name').addEventListener('click', () => showProductDetail(index));
         item.querySelector('.product-avatar').addEventListener('click', () => showProductDetail(index));

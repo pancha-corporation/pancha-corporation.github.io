@@ -20,14 +20,50 @@ const preloaderImages = [
 
 const preloaderEl = document.getElementById('preloader');
 const preloadedImages = [];
+let isPreloaderHidden = false;
 
 if (preloaderEl) {
     document.body.style.overflow = 'hidden';
+    
+    const skipBtn = document.createElement('button');
+    skipBtn.textContent = 'Skip';
+    skipBtn.className = 'preloader-skip-btn';
+    skipBtn.style.display = 'none'; 
+    preloaderEl.appendChild(skipBtn);
+    
+    function forceHidePreloader() {
+        if (isPreloaderHidden) return;
+        isPreloaderHidden = true;
+        
+        clearTimeout(showSkipTimer);
+        
+        skipBtn.style.pointerEvents = 'none';
+        skipBtn.style.opacity = '0';
+        
+        setTimeout(() => {
+            preloaderEl.style.opacity = '0';
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                preloaderEl.style.display = 'none';
+            }, 120);
+        }, 400);
+    }
+
+    const showSkipTimer = setTimeout(() => {
+        if (!isPreloaderHidden) {
+            skipBtn.style.display = 'block';
+        }
+    }, 8000);
+    
+    skipBtn.addEventListener('click', () => {
+        forceHidePreloader();
+    });
+
     let loadedCount = 0;
     const uniqueImages = [...new Set(preloaderImages)];
 
     if (uniqueImages.length === 0) {
-        hidePreloader();
+        forceHidePreloader();
     } else {
         uniqueImages.forEach(src => {
             const img = new Image();
@@ -41,19 +77,9 @@ if (preloaderEl) {
             img.onload = img.onerror = () => {
                 loadedCount++;
                 if (loadedCount === uniqueImages.length) {
-                    hidePreloader();
+                    forceHidePreloader();
                 }
             };
         });
-    }
-
-    function hidePreloader() {
-        setTimeout(() => {
-            preloaderEl.style.opacity = '0';
-            document.body.style.overflow = '';
-            setTimeout(() => {
-                preloaderEl.style.display = 'none';
-            }, 120);
-        }, 400);
     }
 }
