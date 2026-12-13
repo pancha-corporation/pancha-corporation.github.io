@@ -1,3 +1,21 @@
+const enableNewYearTheme = true;
+const enableHalloweenTheme = false;
+
+function loadThemeAssets(themeName) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = themeName + '.css';
+    document.head.appendChild(css);
+
+    const js = document.createElement('script');
+    js.src = themeName + '.js';
+    js.defer = true;
+    document.body.appendChild(js);
+}
+
+if (enableNewYearTheme) loadThemeAssets('snow');
+if (enableHalloweenTheme) loadThemeAssets('halloween');
+
 const products = [
     {
         key: 'panchaTool',
