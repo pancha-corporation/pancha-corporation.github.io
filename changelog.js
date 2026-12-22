@@ -140,6 +140,19 @@
             <div class="changelog-log">
                 <div class="changelog-log-inner">
                     <div class="changelog-date-item">
+                        <div class="changelog-date-header" data-i18n="launcher_date_dec22">December 22, 2026</div>
+                        <div class="log-list-wrap">
+                            <ul class="log-list">
+                                <li data-i18n="launcher_dec22_1">added - GitHub in repository</li>
+                                <li data-i18n="launcher_dec22_2">added - icon in window title and taskbar</li>
+                                <li data-i18n="launcher_dec22_3">improved - performance</li>
+                                <li data-i18n="launcher_dec22_4">improved - ToolTips</li>
+                                <li data-i18n="launcher_dec22_5">fixed - some localization issues</li>
+                                <li data-i18n="launcher_dec22_6">fixed - many bugs and issues</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="changelog-date-item">
                         <div class="changelog-date-header" data-i18n="launcher_date_new">December 10, 2026</div>
                         <div class="log-list-wrap">
                             <ul class="log-list">
