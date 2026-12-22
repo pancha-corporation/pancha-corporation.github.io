@@ -1,20 +1,42 @@
 const enableNewYearTheme = true;
 const enableHalloweenTheme = false;
+const enableFoundationTheme = false;
+
+function storageGet(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch (_) {
+        return null;
+    }
+}
+
+function storageSet(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch (_) {}
+}
 
 function loadThemeAssets(themeName) {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = themeName + '.css';
+    css.href = 'themes/' + themeName + '.css';
     document.head.appendChild(css);
 
-    const js = document.createElement('script');
-    js.src = themeName + '.js';
-    js.defer = true;
-    document.body.appendChild(js);
+    if (themeName === 'snow' || themeName === 'foundation') {
+        const js = document.createElement('script');
+        js.src = 'themes/' + themeName + '.js';
+        document.body.appendChild(js);
+    }
 }
 
 if (enableNewYearTheme) loadThemeAssets('snow');
 if (enableHalloweenTheme) loadThemeAssets('halloween');
+if (enableFoundationTheme) loadThemeAssets('foundation');
+
+if (enableHalloweenTheme) {
+    const menuEmoji = document.querySelector('.sidebar-menu .menu-emoji');
+    if (menuEmoji) menuEmoji.textContent = '🎃';
+}
 
 const products = [
     {
@@ -54,12 +76,13 @@ const products = [
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool-2.5',
         avatar: 'productsicons/panchatool25avatar.webp',
         screenshots: ['info/panchatool2.5.webp'],
-        badge: 'python'
+        badge: 'python',
+        directDownload: 'files/panchatool25.zip'
     },
     {
         key: 'panchaTool3',
         name: 'pancha tool 3',
-        url: 'https://github.com/notLurkink/panchaTool3/releases/tag/panchaCorp',
+        url: 'https://github.com/notLurkink/panchaTool3',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-tool-3',
         avatar: 'productsicons/panchatool3avatar.webp',
         screenshots: ['info/panchatool3.webp'],
@@ -79,7 +102,7 @@ const products = [
     {
         key: 'panchaLauncher',
         name: 'pancha launcher',
-        url: 'https://github.com/notLurkink/pancha-launcher',
+        url: 'https://github.com/notLurkink/panchaLauncher',
         gitlabUrl: 'https://gitlab.com/lurkink/pancha-launcher',
         avatar: 'productsicons/panchalauncheravatar.webp',
         screenshots: ['info/panchalauncher.webp'],
@@ -89,7 +112,7 @@ const products = [
     {
         key: 'kabanlo',
         name: 'kabanlo',
-        url: 'https://github.com/notLurkink/kabanlo/releases/tag/kabanlo',
+        url: 'https://github.com/notLurkink/kabanlo',
         gitlabUrl: 'https://gitlab.com/lurkink/kabanlo',
         avatar: 'productsicons/kabanloavatar.webp',
         screenshots: ['info/kabanlo.webp'],
@@ -98,7 +121,22 @@ const products = [
     }
 ];
 
-let currentLang = localStorage.getItem('lang') || 'en';
+function detectLang() {
+    const saved = storageGet('lang');
+    if (saved === 'en' || saved === 'ru') return saved;
+    const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    if (nav.indexOf('ru') === 0) return 'ru';
+    return 'en';
+}
+
+function detectTheme() {
+    const saved = storageGet('theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
+    return 'dark';
+}
+
+let currentLang = detectLang();
 let currentProductIndex = 0;
 let currentPageId = null;
 
@@ -142,6 +180,10 @@ function getBadgeIcon(badge) {
     return icons[badge] || null;
 }
 
+const ICON_GITHUB = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`;
+
+const ICON_GITLAB = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.955 13.587l-1.342-4.135-2.664-8.189a.455.455 0 0 0-.867 0L16.418 9.45H7.582L4.918 1.263a.455.455 0 0 0-.867 0L1.387 9.452.045 13.587a.924.924 0 0 0 .331 1.023L12 23.054l11.624-8.443a.92.92 0 0 0 .331-1.024"/></svg>`;
+
 let toastTimer = null;
 function showToast(message) {
     const toast = document.getElementById('toast');
@@ -163,10 +205,25 @@ function renderProducts() {
         const item = document.createElement('div');
         item.className = 'product-item';
 
-        const linkUrl = p.gitlabUrl || p.url || '#';
-        const actionHTML = p.soon
-            ? `<span class="btn-action disabled">${t.github}</span>`
-            : `<a href="${linkUrl}" target="_blank" class="btn-action">${t.github}</a>`;
+        const hasGithub = p.url && p.url !== '#';
+        const hasGitlab = p.gitlabUrl && p.gitlabUrl !== '#';
+        let actionHTML = '';
+
+        if (p.soon) {
+            actionHTML = `
+                <span class="btn-action btn-icon disabled" aria-label="${t.github}" title="${t.github}">${ICON_GITHUB}</span>
+                <span class="btn-action btn-icon disabled" aria-label="${t.gitlab}" title="${t.gitlab}">${ICON_GITLAB}</span>
+            `;
+        } else {
+            actionHTML = `
+                ${hasGithub
+                    ? `<a href="${p.url}" target="_blank" rel="noopener" class="btn-action btn-icon" aria-label="${t.github}" title="${t.github}">${ICON_GITHUB}</a>`
+                    : `<span class="btn-action btn-icon disabled" aria-label="${t.github}" title="${t.github}">${ICON_GITHUB}</span>`}
+                ${hasGitlab
+                    ? `<a href="${p.gitlabUrl}" target="_blank" rel="noopener" class="btn-action btn-icon" aria-label="${t.gitlab}" title="${t.gitlab}">${ICON_GITLAB}</a>`
+                    : `<span class="btn-action btn-icon disabled" aria-label="${t.gitlab}" title="${t.gitlab}">${ICON_GITLAB}</span>`}
+            `;
+        }
 
         let commentHTML = getProductComment(p);
         if (p.key === 'kabanlo' && commentHTML && commentHTML.length > 75) {
@@ -212,7 +269,7 @@ function renderProducts() {
 
         item.querySelector('.product-name').addEventListener('click', () => showProductDetail(index));
         item.querySelector('.product-avatar').addEventListener('click', () => showProductDetail(index));
-        
+
         const expandBtn = item.querySelector('.kabanlo-expand');
         if (expandBtn) {
             expandBtn.addEventListener('click', (e) => {
@@ -238,7 +295,8 @@ function updateWelcomePage() {
     const greetEl = document.getElementById('welcomeGreeting');
     if (!greetEl) return;
 
-    greetEl.textContent = `${t[getGreetingKey()]} 👋`;
+    const emoji = enableHalloweenTheme ? '🎃' : '👋';
+    greetEl.textContent = `${t[getGreetingKey()]} ${emoji}`;
 }
 
 function updateTopbar(pageId) {
@@ -264,9 +322,10 @@ function sortChangelogLogs() {
     document.querySelectorAll('.log-list').forEach(list => {
         const items = Array.from(list.querySelectorAll('li'));
         items.sort((a, b) => {
-            if (a.getAttribute('data-i18n') === 'log14_13') return -1;
-            if (b.getAttribute('data-i18n') === 'log14_13') return 1;
-            
+            const pa = a.dataset.pin === 'top' ? 0 : 1;
+            const pb = b.dataset.pin === 'top' ? 0 : 1;
+            if (pa !== pb) return pa - pb;
+
             const getOrder = (el) => {
                 const text = el.textContent.trim().toLowerCase();
                 const firstWord = text.split(/[\s-]/)[0];
@@ -280,7 +339,8 @@ function sortChangelogLogs() {
 
 function applyLanguage(lang) {
     currentLang = lang;
-    localStorage.setItem('lang', lang);
+    storageSet('lang', lang);
+    document.documentElement.lang = lang;
     const t = translations[lang];
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -320,7 +380,7 @@ function applyLanguage(lang) {
 
 function showPage(pageId) {
     if (!pages[pageId]) return;
-    
+
     if (currentPageId === pageId) return;
 
     currentPageId = pageId;
@@ -365,7 +425,7 @@ function showPage(pageId) {
     if (pageId === 'welcome') updateWelcomePage();
 
     updateTopbar(pageId);
-    localStorage.setItem('currentPage', pageId);
+    storageSet('currentPage', pageId);
 
     window.scrollTo(0, 0);
 }
@@ -428,36 +488,48 @@ function showProductDetail(index, silent, scrollToDesc = false) {
         }
     }
 
-    const linkUrl = p.gitlabUrl || p.url;
-    const hasGithub = !!linkUrl;
-    const hasDirectUrl = !!getDirectDownloadUrl(p);
-
-    const showGithub = hasGithub;
+    const hasGithub = !!(p.url && p.url !== '#' && !p.soon);
+    const hasGitlab = !!(p.gitlabUrl && p.gitlabUrl !== '#' && !p.soon);
+    const hasDirectUrl = !!(getDirectDownloadUrl(p) && !p.soon);
 
     const githubBtn = document.getElementById('detailGithubBtn');
     if (githubBtn) {
-        if (showGithub) {
-            githubBtn.href = p.soon ? '#' : linkUrl;
-            githubBtn.style.display = '';
-            if (p.soon) {
-                githubBtn.classList.add('disabled');
-                githubBtn.setAttribute('aria-disabled', 'true');
-            } else {
-                githubBtn.classList.remove('disabled');
-                githubBtn.removeAttribute('aria-disabled');
-            }
+        githubBtn.innerHTML = ICON_GITHUB;
+        githubBtn.setAttribute('aria-label', t.github);
+        githubBtn.title = t.github;
+        if (hasGithub) {
+            githubBtn.href = p.url;
+            githubBtn.classList.remove('disabled');
+            githubBtn.removeAttribute('aria-disabled');
         } else {
             githubBtn.href = '#';
             githubBtn.classList.add('disabled');
             githubBtn.setAttribute('aria-disabled', 'true');
-            githubBtn.style.display = 'none';
         }
+        githubBtn.style.display = '';
+    }
+
+    const gitlabBtn = document.getElementById('detailGitlabBtn');
+    if (gitlabBtn) {
+        gitlabBtn.innerHTML = ICON_GITLAB;
+        gitlabBtn.setAttribute('aria-label', t.gitlab);
+        gitlabBtn.title = t.gitlab;
+        if (hasGitlab) {
+            gitlabBtn.href = p.gitlabUrl;
+            gitlabBtn.classList.remove('disabled');
+            gitlabBtn.removeAttribute('aria-disabled');
+        } else {
+            gitlabBtn.href = '#';
+            gitlabBtn.classList.add('disabled');
+            gitlabBtn.setAttribute('aria-disabled', 'true');
+        }
+        gitlabBtn.style.display = '';
     }
 
     const downloadBtn = document.getElementById('detailDownloadBtn');
     if (downloadBtn) {
         downloadBtn.style.display = '';
-        if (hasDirectUrl && !p.soon) {
+        if (hasDirectUrl) {
             downloadBtn.classList.remove('disabled');
             downloadBtn.removeAttribute('aria-disabled');
             downloadBtn.dataset.url = getDirectDownloadUrl(p);
@@ -470,7 +542,7 @@ function showProductDetail(index, silent, scrollToDesc = false) {
 
     const actionsBlock = document.getElementById('detailActionsBlock');
     if (actionsBlock) {
-        actionsBlock.style.display = (showGithub || hasDirectUrl) ? '' : 'none';
+        actionsBlock.style.display = (hasGithub || hasGitlab || hasDirectUrl || p.soon) ? '' : 'none';
     }
 
     const screenshotsBlock = document.getElementById('detailScreenshotsBlock');
@@ -489,14 +561,14 @@ function showProductDetail(index, silent, scrollToDesc = false) {
 
                 const shot = document.createElement('img');
                 let actualSrc = src.includes('notfound') ? notfoundSrc : src;
-                
+
                 shot.src = actualSrc;
                 shot.alt = p.name;
                 shot.className = 'detail-screenshot';
                 shot.dataset.realSrc = actualSrc;
 
                 const isNotFound = actualSrc.includes('notfound');
-                
+
                 if (isNotFound) {
                     wrapper.classList.add('no-zoom');
                     wrapper.style.cursor = 'default';
@@ -528,7 +600,7 @@ function showProductDetail(index, silent, scrollToDesc = false) {
             shot.className = 'detail-screenshot';
             shot.dataset.realSrc = notfoundSrc;
             shot.dataset.isMissing = '1';
-            
+
             wrapper.appendChild(shot);
             screenshotsEl.appendChild(wrapper);
         }
@@ -558,8 +630,8 @@ function showProductDetail(index, silent, scrollToDesc = false) {
         window.scrollTo(0, 0);
     }
 
-    localStorage.setItem('currentPage', 'productDetail');
-    localStorage.setItem('currentProduct', index);
+    storageSet('currentPage', 'productDetail');
+    storageSet('currentProduct', String(index));
 
     if (scrollToDesc) {
         setTimeout(() => {
@@ -620,7 +692,7 @@ document.querySelectorAll('.changelog-card').forEach(card => {
                 otherItem.classList.remove('is-open');
                 const otherLog = otherItem.querySelector('.changelog-log');
                 if (otherLog) otherLog.classList.remove('open');
-                
+
                 otherItem.querySelectorAll('.log-list-wrap').forEach(wrap => {
                     wrap.classList.remove('open');
                     if (wrap.previousElementSibling) {
@@ -657,7 +729,7 @@ document.querySelectorAll('.changelog-card').forEach(card => {
 });
 
 document.querySelectorAll('.changelog-date-header').forEach(header => {
-    header.addEventListener('click', function() {
+    header.addEventListener('click', function () {
         const currentWrap = this.nextElementSibling;
         if (!currentWrap) return;
 
@@ -686,6 +758,57 @@ if (welcomeStoreBtn) welcomeStoreBtn.addEventListener('click', () => showPage('p
 const detailBackBtn = document.getElementById('detailBackBtn');
 if (detailBackBtn) detailBackBtn.addEventListener('click', () => showPage('products'));
 
+function sanitizeFilename(name) {
+    if (!name) return null;
+    let s = String(name)
+        .replace(/[/\\]/g, '_')
+        .replace(/[\x00-\x1f\x7f]/g, '');
+    s = s.trim();
+    if (!s || s === '.' || s === '..') return null;
+    return s;
+}
+
+function getFilenameFromPath(path) {
+    if (!path) return null;
+    try {
+        const urlObj = new URL(path, window.location.href);
+        const raw = (urlObj.pathname.split('/').pop() || '').trim();
+        if (!raw) return null;
+        let decoded = raw;
+        try { decoded = decodeURIComponent(raw); } catch (_) { decoded = raw; }
+        if (/\.[a-z0-9]{1,8}$/i.test(decoded)) {
+            return sanitizeFilename(decoded);
+        }
+        return null;
+    } catch (_) {
+        return null;
+    }
+}
+
+function getFilenameFromContentDisposition(header) {
+    if (!header) return null;
+    const m = String(header).match(/filename\*?=(?:UTF-8''|")?([^";]+)/i);
+    if (!m || !m[1]) return null;
+    let name = m[1].trim().replace(/^"|"$/g, '');
+    try { name = decodeURIComponent(name); } catch (_) {}
+    return sanitizeFilename(name);
+}
+
+function getFileExtension(path) {
+    if (!path) return 'bin';
+    const m = String(path).match(/\.([a-z0-9]{1,8})(?:[?#].*)?$/i);
+    return m ? m[1].toLowerCase() : 'bin';
+}
+
+function buildFallbackFilename() {
+    const p = products[currentProductIndex];
+    const ext = getFileExtension(p && p.directDownload);
+    const base = p && p.name
+        ? p.name.replace(/[^a-z0-9]+/gi, '_').replace(/^_+|_+$/g, '')
+        : 'download';
+    return `${base || 'download'}.${ext}`;
+}
+
 const detailDownloadBtn = document.getElementById('detailDownloadBtn');
 if (detailDownloadBtn) {
     detailDownloadBtn.addEventListener('click', async (e) => {
@@ -697,16 +820,20 @@ if (detailDownloadBtn) {
         detailDownloadBtn.disabled = true;
         detailDownloadBtn.textContent = '...';
 
-        let filename = 'download';
-        try {
-            const urlObj = new URL(url, window.location.href);
-            const last = urlObj.pathname.split('/').pop();
-            if (last) filename = decodeURIComponent(last);
-        } catch (_) {}
+        let filename = getFilenameFromPath(url);
 
         try {
             const response = await fetch(url, { mode: 'cors' });
             if (!response.ok) throw new Error('Network error');
+
+            if (!filename) {
+                filename = getFilenameFromContentDisposition(
+                    response.headers.get('Content-Disposition') || ''
+                );
+            }
+            if (!filename) {
+                filename = buildFallbackFilename();
+            }
 
             const blob = await response.blob();
             const blobUrl = URL.createObjectURL(blob);
@@ -721,6 +848,9 @@ if (detailDownloadBtn) {
 
             setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
         } catch (err) {
+            if (!filename) {
+                filename = buildFallbackFilename();
+            }
             const a = document.createElement('a');
             a.href = url;
             a.download = filename;
@@ -738,18 +868,55 @@ if (detailDownloadBtn) {
 }
 
 const themeToggle = document.getElementById('themeToggle');
-const sunIcon = '<circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>';
-const moonIcon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 
-function applyTheme(theme) {
+function setThemeIcon(isLight) {
+    if (!themeToggle) return;
+    while (themeToggle.firstChild) themeToggle.removeChild(themeToggle.firstChild);
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+
+    if (isLight) {
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('d', 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z');
+        themeToggle.appendChild(path);
+    } else {
+        const circle = document.createElementNS(svgNS, 'circle');
+        circle.setAttribute('cx', '12');
+        circle.setAttribute('cy', '12');
+        circle.setAttribute('r', '4');
+        themeToggle.appendChild(circle);
+
+        const lines = [
+            ['12', '2', '12', '4'],
+            ['12', '20', '12', '22'],
+            ['4.93', '4.93', '6.34', '6.34'],
+            ['17.66', '17.66', '19.07', '19.07'],
+            ['2', '12', '4', '12'],
+            ['20', '12', '22', '12'],
+            ['4.93', '19.07', '6.34', '17.66'],
+            ['17.66', '6.34', '19.07', '4.93']
+        ];
+
+        lines.forEach(c => {
+            const line = document.createElementNS(svgNS, 'line');
+            line.setAttribute('x1', c[0]);
+            line.setAttribute('y1', c[1]);
+            line.setAttribute('x2', c[2]);
+            line.setAttribute('y2', c[3]);
+            themeToggle.appendChild(line);
+        });
+    }
+}
+
+function applyTheme(theme, save = true) {
     if (theme === 'light') {
         document.body.classList.add('light');
-        if (themeToggle) themeToggle.innerHTML = moonIcon;
+        setThemeIcon(true);
     } else {
         document.body.classList.remove('light');
-        if (themeToggle) themeToggle.innerHTML = sunIcon;
+        setThemeIcon(false);
     }
-    localStorage.setItem('theme', theme);
+    if (save) storageSet('theme', theme);
 
     const isDark = theme !== 'light';
     const notfoundSrc = isDark ? 'othericons/notfoundB.webp' : 'othericons/notfoundW.webp';
@@ -774,7 +941,7 @@ if (langToggle) {
     langToggle.addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'ru' : 'en'));
 }
 
-applyTheme(localStorage.getItem('theme') || 'dark');
+applyTheme(detectTheme(), false);
 applyLanguage(currentLang);
 
 setInterval(() => {
@@ -782,7 +949,7 @@ setInterval(() => {
 }, 60000);
 
 const hashPage = window.location.hash.slice(1);
-const savedPage = hashPage || localStorage.getItem('currentPage');
+const savedPage = hashPage || storageGet('currentPage');
 const validPages = Object.keys(pages);
 
 if (hashPage) {
@@ -790,7 +957,7 @@ if (hashPage) {
 }
 
 if (savedPage === 'productDetail') {
-    const savedProduct = parseInt(localStorage.getItem('currentProduct') || '0', 10);
+    const savedProduct = parseInt(storageGet('currentProduct') || '0', 10);
     showProductDetail(savedProduct);
 } else {
     const initialPage = savedPage && validPages.includes(savedPage) ? savedPage : 'welcome';

@@ -1,0 +1,376 @@
+:root {
+    --hw-orange: #ff7b00;
+    --hw-orange-active: #ffd0a8;
+    --hw-orange-deep: #ff8c42;
+    --hw-bg-dark: #080404;
+    --hw-text-dark: #ffe6d1;
+    --hw-text-dark-secondary: #b89a85;
+    --hw-bg-light: #fdf5e6;
+    --hw-text-light: #4a2e1b;
+    --hw-text-light-secondary: #6b5040;
+    --hw-text-light-secondary-2: #8a6a5a;
+    --hw-orange-light: #c2540a;
+    --hw-blue-dark: #81d4fa;
+    --hw-blue-light: #0288d1;
+    --hw-disabled-dark: #8a8a8a;
+    --hw-disabled-light: #a08a7a;
+    --hw-white: #ffffff;
+    --hw-cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='22'%20height='22'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='80'%20font-size='80'%20transform='rotate(-25%2050%2050)'%3E%F0%9F%8E%83%3C/text%3E%3C/svg%3E") 2 2, auto;
+}
+
+#preloader {
+    background-color: var(--hw-bg-dark);
+}
+
+body.panel {
+    background: var(--hw-bg-dark);
+    color: var(--hw-text-dark);
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+body, a, button, .btn-action, .menu-item, .product-name, .product-avatar, .changelog-date-header, .detail-back, .about-person, .contact-copy, .screenshot-wrapper, .detail-screenshot, .lightbox, .lightbox img, .topbar-icons, .topbar-icons svg, .bottom-nav-item {
+    cursor: var(--hw-cursor);
+}
+
+.sidebar-menu .menu-item {
+    color: var(--hw-text-dark-secondary);
+}
+
+.sidebar-menu .menu-item:hover {
+    background: rgba(255, 123, 0, 0.03);
+    color: var(--hw-orange-active);
+}
+
+.sidebar-menu .menu-item.active {
+    background: rgba(255, 123, 0, 0.06);
+    color: var(--hw-orange-active);
+}
+
+.changelog-date-header {
+    color: var(--hw-text-dark-secondary);
+}
+
+.changelog-date-header:hover {
+    color: var(--hw-orange-active);
+}
+
+.changelog-date-header.active {
+    color: var(--hw-orange-active);
+}
+
+.content-desc,
+.product-description,
+.welcome-desc,
+.welcome-story,
+.welcome-years,
+.contact-label,
+.detail-full-desc,
+.detail-release-date,
+.sidebar-link,
+.copyright,
+.topbar-icons,
+.detail-back,
+.topbar-title {
+    color: var(--hw-text-dark-secondary);
+}
+
+.sidebar-link-icon {
+    fill: var(--hw-text-dark-secondary);
+}
+
+.changelog-item.is-open .product-name {
+    color: var(--hw-orange-active);
+}
+
+.changelog-item .log-list li {
+    color: var(--hw-text-dark-secondary);
+}
+
+.changelog-item-halloween .changelog-date-header,
+.changelog-item-halloween .log-list li {
+    color: var(--hw-orange-deep);
+}
+
+.changelog-item-newyear .changelog-date-header,
+.changelog-item-newyear .log-list li {
+    color: var(--hw-blue-dark);
+}
+
+.about-person-handle-inner {
+    background: rgba(255, 123, 0, 0.06);
+    color: var(--hw-orange-active);
+}
+
+.product-item::after,
+.contact-row:not(:last-child)::after,
+#page-contact .contact-row:last-child::after,
+#page-about .contact-row:last-child::after,
+.changelog-item::after,
+.topbar::after,
+.detail-divider::before,
+.detail-description-block::after {
+    background: linear-gradient(
+        to right,
+        rgba(255, 123, 0, 0) 0%,
+        rgba(255, 123, 0, 0.08) 15%,
+        rgba(255, 123, 0, 0.08) 85%,
+        rgba(255, 123, 0, 0) 100%
+    );
+}
+
+.btn-action {
+    background: rgba(255, 123, 0, 0.06);
+    color: var(--hw-orange-active);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-action:hover {
+    background: rgba(255, 123, 0, 0.12);
+    color: var(--hw-white);
+}
+
+.btn-action.disabled {
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--hw-disabled-dark);
+}
+
+.changelog-date-item {
+    border-bottom-color: rgba(255, 123, 0, 0.08);
+}
+
+.topbar-icons svg:hover,
+.detail-back:hover,
+.sidebar-link:hover {
+    color: var(--hw-orange-active);
+}
+
+.sidebar-link:hover .sidebar-link-icon {
+    fill: var(--hw-orange-active);
+}
+
+.bottom-nav {
+    background: var(--hw-bg-dark);
+}
+
+.bottom-nav::before {
+    background: linear-gradient(
+        to right,
+        rgba(255, 123, 0, 0) 0%,
+        rgba(255, 123, 0, 0.08) 15%,
+        rgba(255, 123, 0, 0.08) 85%,
+        rgba(255, 123, 0, 0) 100%
+    );
+}
+
+.bottom-nav-item {
+    color: var(--hw-text-dark-secondary);
+    background: transparent;
+}
+
+.bottom-nav-item:hover {
+    color: var(--hw-orange-active);
+}
+
+.bottom-nav-item .bottom-nav-icon-wrap {
+    background: transparent;
+}
+
+.bottom-nav-item.active {
+    color: var(--hw-orange-active);
+    background: transparent;
+}
+
+.bottom-nav-item.active .bottom-nav-icon-wrap {
+    background: rgba(255, 123, 0, 0.12);
+}
+
+.bottom-nav-item.active .bottom-nav-label {
+    color: var(--hw-orange-active);
+}
+
+.sidebar-logo-avatar {
+    position: relative;
+    overflow: visible;
+    transition: none;
+}
+
+.sidebar-logo-avatar::after {
+    content: '🎃';
+    position: absolute;
+    right: -8px;
+    top: -8px;
+    font-size: 16px;
+    transform: rotate(-20deg);
+    pointer-events: none;
+    transition: none;
+}
+
+.sidebar-logo:hover .sidebar-logo-avatar::after {
+    transform: rotate(-20deg);
+    transition: none;
+}
+
+body.light #preloader {
+    background-color: var(--hw-bg-light);
+}
+
+body.light.panel {
+    background: var(--hw-bg-light);
+    color: var(--hw-text-light);
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+body.light .sidebar-menu .menu-item {
+    color: var(--hw-text-light-secondary-2);
+}
+
+body.light .sidebar-menu .menu-item:hover {
+    background: rgba(230, 115, 0, 0.08);
+    color: var(--hw-orange-light);
+}
+
+body.light .sidebar-menu .menu-item.active {
+    background: rgba(230, 115, 0, 0.15);
+    color: var(--hw-orange-light);
+}
+
+body.light .changelog-date-header {
+    color: var(--hw-text-light-secondary-2);
+}
+
+body.light .changelog-date-header:hover {
+    color: var(--hw-orange-light);
+}
+
+body.light .changelog-date-header.active {
+    color: var(--hw-orange-light);
+}
+
+body.light .content-desc,
+body.light .product-description,
+body.light .welcome-desc,
+body.light .welcome-story,
+body.light .welcome-years,
+body.light .contact-label,
+body.light .detail-full-desc,
+body.light .detail-release-date,
+body.light .sidebar-link,
+body.light .copyright,
+body.light .topbar-icons,
+body.light .detail-back,
+body.light .topbar-title {
+    color: var(--hw-text-light-secondary);
+}
+
+body.light .sidebar-link-icon {
+    fill: var(--hw-text-light-secondary);
+}
+
+body.light .changelog-item.is-open .product-name {
+    color: var(--hw-orange-light);
+}
+
+body.light .changelog-item .log-list li {
+    color: var(--hw-text-light-secondary);
+}
+
+body.light .changelog-item-halloween .changelog-date-header,
+body.light .changelog-item-halloween .log-list li {
+    color: var(--hw-orange-light);
+}
+
+body.light .changelog-item-newyear .changelog-date-header,
+body.light .changelog-item-newyear .log-list li {
+    color: var(--hw-blue-light);
+}
+
+body.light .about-person-handle-inner {
+    background: rgba(230, 115, 0, 0.1);
+    color: var(--hw-orange-light);
+}
+
+body.light .product-item::after,
+body.light .contact-row:not(:last-child)::after,
+body.light #page-contact .contact-row:last-child::after,
+body.light #page-about .contact-row:last-child::after,
+body.light .changelog-item::after,
+body.light .topbar::after,
+body.light .detail-divider::before,
+body.light .detail-description-block::after {
+    background: linear-gradient(
+        to right,
+        rgba(230, 115, 0, 0) 0%,
+        rgba(230, 115, 0, 0.2) 15%,
+        rgba(230, 115, 0, 0.2) 85%,
+        rgba(230, 115, 0, 0) 100%
+    );
+}
+
+body.light .btn-action {
+    background: rgba(230, 115, 0, 0.08);
+    color: var(--hw-orange-light);
+}
+
+body.light .btn-action:hover {
+    background: rgba(230, 115, 0, 0.15);
+    color: var(--hw-text-light);
+}
+
+body.light .btn-action.disabled {
+    background: rgba(0, 0, 0, 0.04);
+    color: var(--hw-disabled-light);
+}
+
+body.light .changelog-date-item {
+    border-bottom-color: rgba(230, 115, 0, 0.15);
+}
+
+body.light .topbar-icons svg:hover,
+body.light .detail-back:hover,
+body.light .sidebar-link:hover {
+    color: var(--hw-orange-light);
+}
+
+body.light .sidebar-link:hover .sidebar-link-icon {
+    fill: var(--hw-orange-light);
+}
+
+body.light .bottom-nav {
+    background: var(--hw-bg-light);
+}
+
+body.light .bottom-nav::before {
+    background: linear-gradient(
+        to right,
+        rgba(230, 115, 0, 0) 0%,
+        rgba(230, 115, 0, 0.2) 15%,
+        rgba(230, 115, 0, 0.2) 85%,
+        rgba(230, 115, 0, 0) 100%
+    );
+}
+
+body.light .bottom-nav-item {
+    color: var(--hw-text-light-secondary-2);
+    background: transparent;
+}
+
+body.light .bottom-nav-item:hover {
+    color: var(--hw-orange-light);
+}
+
+body.light .bottom-nav-item .bottom-nav-icon-wrap {
+    background: transparent;
+}
+
+body.light .bottom-nav-item.active {
+    color: var(--hw-orange-light);
+    background: transparent;
+}
+
+body.light .bottom-nav-item.active .bottom-nav-icon-wrap {
+    background: rgba(230, 115, 0, 0.15);
+}
+
+body.light .bottom-nav-item.active .bottom-nav-label {
+    color: var(--hw-orange-light);
+}

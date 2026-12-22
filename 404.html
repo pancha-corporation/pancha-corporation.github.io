@@ -13,6 +13,42 @@
         :root {
             --brand-size: 1.12rem;
             --desc-size: 1.32rem;
+
+            --bg: #010205;
+            --text: #ffffff;
+            --muted: #8a8a8a;
+            --avatar-bg: #0d0d0d;
+            --timer-bg: rgba(255, 255, 255, 0.1);
+            --focus: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f5f6f8;
+                --text: #1a1c22;
+                --muted: #6b6b6b;
+                --avatar-bg: #e5e7eb;
+                --timer-bg: rgba(0, 0, 0, 0.1);
+                --focus: rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        body.light {
+            --bg: #f5f6f8;
+            --text: #1a1c22;
+            --muted: #6b6b6b;
+            --avatar-bg: #e5e7eb;
+            --timer-bg: rgba(0, 0, 0, 0.1);
+            --focus: rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark {
+            --bg: #010205;
+            --text: #ffffff;
+            --muted: #8a8a8a;
+            --avatar-bg: #0d0d0d;
+            --timer-bg: rgba(255, 255, 255, 0.1);
+            --focus: rgba(255, 255, 255, 0.3);
         }
 
         @media (max-width: 480px) {
@@ -28,8 +64,8 @@
             box-sizing: border-box;
         }
         body {
-            background: #010205;
-            color: #ffffff;
+            background: var(--bg);
+            color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
             min-height: 100vh;
             display: flex;
@@ -51,7 +87,7 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            margin-bottom: 2.5rem; 
+            margin-bottom: 2.5rem;
         }
 
         .err-avatar {
@@ -59,7 +95,7 @@
             height: 48px;
             border-radius: 50%;
             object-fit: cover;
-            background: #0d0d0d;
+            background: var(--avatar-bg);
             display: block;
         }
 
@@ -70,13 +106,13 @@
             text-align: left;
             letter-spacing: -0.3px;
         }
-        
+
         .err-desc {
             font-size: var(--desc-size);
             font-weight: 700;
             letter-spacing: -0.3px;
             line-height: 1.1;
-            color: #ffffff;
+            color: var(--text);
             margin-bottom: 2rem;
         }
 
@@ -93,7 +129,7 @@
             margin-bottom: 2rem;
         }
         .timer-circle:focus-visible {
-            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 0 3px var(--focus);
             border-radius: 50%;
         }
         .timer-circle svg {
@@ -106,12 +142,12 @@
         }
         .timer-bg {
             fill: none;
-            stroke: rgba(255, 255, 255, 0.1);
+            stroke: var(--timer-bg);
             stroke-width: 6;
         }
         .timer-progress {
             fill: none;
-            stroke: #ffffff;
+            stroke: var(--text);
             stroke-width: 6;
             stroke-linecap: round;
             stroke-dasharray: 283;
@@ -121,18 +157,18 @@
         .timer-text {
             font-size: 1.25rem;
             font-weight: 800;
-            color: #ffffff;
+            color: var(--text);
             z-index: 1;
             pointer-events: none;
         }
-        
+
         .timer-circle::after {
             content: attr(data-tooltip);
             position: absolute;
             top: 100%;
             left: 50%;
             transform: translateX(-50%) translateY(8px);
-            color: #8a8a8a;
+            color: var(--muted);
             font-size: 0.85rem;
             font-weight: 500;
             letter-spacing: 0.5px;
@@ -145,10 +181,20 @@
             transition: opacity 0.25s ease;
             will-change: opacity;
         }
-        
+
         .timer-circle:hover::after,
         .timer-circle:focus-visible::after {
             opacity: 1;
+        }
+
+        .noscript-note {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: -0.5rem;
+        }
+        .noscript-note a {
+            color: var(--text);
+            text-decoration: underline;
         }
 
         @media (max-width: 480px) {
@@ -176,15 +222,27 @@
     </style>
 </head>
 <body>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var theme = saved;
+                if (theme !== 'light' && theme !== 'dark') {
+                    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+                }
+                document.body.classList.add(theme);
+            } catch (e) {}
+        })();
+    </script>
+
     <div class="err-wrap">
-        
         <div class="header-logo">
             <img src="/siteicon.webp" alt="Pancha" class="err-avatar" onerror="this.style.display='none';">
             <div class="err-brand-text">Pancha<br>corporation</div>
         </div>
-        
+
         <div class="err-desc" id="errDesc">Page not found.</div>
-        
+
         <div class="timer-circle" id="timerCircle" role="button" tabindex="0" aria-label="Go back">
             <svg viewBox="0 0 100 100">
                 <circle class="timer-bg" cx="50" cy="50" r="45" />
@@ -192,41 +250,59 @@
             </svg>
             <span class="timer-text" id="timerText">10</span>
         </div>
+
+        <noscript>
+            <p class="noscript-note">Auto-redirect requires JavaScript. <a href="/">Go to main page</a></p>
+        </noscript>
     </div>
 
     <script>
         (function () {
-            const lang = localStorage.getItem('lang') || 'en';
-            const texts = {
+            var lang = 'en';
+            var savedLang = null;
+            try {
+                savedLang = localStorage.getItem('lang');
+            } catch (e) {}
+            if (savedLang === 'en' || savedLang === 'ru') {
+                lang = savedLang;
+            } else {
+                var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+                lang = nav.indexOf('ru') === 0 ? 'ru' : 'en';
+            }
+
+            var texts = {
                 en: {
                     desc: 'Page not found.',
-                    redirectTooltip: 'You will be redirected to the main page automatically in {s} seconds'
+                    redirectTooltip: 'You will be redirected to the main page automatically in {s} seconds',
+                    goBack: 'Go back'
                 },
                 ru: {
                     desc: 'Страница не найдена.',
-                    redirectTooltip: 'Вы будете перенаправлены на главную страницу автоматически через {s} секунд'
+                    redirectTooltip: 'Вы будете перенаправлены на главную страницу автоматически через {s} секунд',
+                    goBack: 'Назад'
                 }
             };
-            const t = texts[lang] || texts.en;
+            var t = texts[lang] || texts.en;
             document.getElementById('errDesc').textContent = t.desc;
             document.documentElement.lang = lang;
 
-            const timerCircle = document.getElementById('timerCircle');
-            const timerProgress = document.querySelector('.timer-progress');
-            const timerText = document.getElementById('timerText');
-            let timeLeft = 10;
-            const totalTime = 10;
-            const circumference = 2 * Math.PI * 45;
+            var timerCircle = document.getElementById('timerCircle');
+            var timerProgress = document.querySelector('.timer-progress');
+            var timerText = document.getElementById('timerText');
+            timerCircle.setAttribute('aria-label', t.goBack);
+            var timeLeft = 10;
+            var totalTime = 10;
+            var circumference = 2 * Math.PI * 45;
 
             function updateTooltip() {
                 timerCircle.setAttribute('data-tooltip', t.redirectTooltip.replace('{s}', timeLeft));
             }
-            
+
             updateTooltip();
             timerText.textContent = timeLeft;
             timerProgress.style.strokeDashoffset = 0;
 
-            const interval = setInterval(() => {
+            var interval = setInterval(function () {
                 timeLeft--;
                 if (timeLeft < 0) {
                     clearInterval(interval);
@@ -235,7 +311,7 @@
                 }
                 timerText.textContent = timeLeft;
                 updateTooltip();
-                const offset = circumference - (timeLeft / totalTime) * circumference;
+                var offset = circumference - (timeLeft / totalTime) * circumference;
                 timerProgress.style.strokeDashoffset = offset;
             }, 1000);
 
@@ -249,7 +325,7 @@
             }
 
             timerCircle.addEventListener('click', goBack);
-            timerCircle.addEventListener('keydown', (e) => {
+            timerCircle.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     goBack();

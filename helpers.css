@@ -72,6 +72,10 @@ body.panel {
     -ms-overflow-style: none;
 }
 
+body.panel.no-scroll {
+    overflow: hidden;
+}
+
 body.panel::-webkit-scrollbar {
     display: none;
     width: 0;
@@ -255,6 +259,30 @@ body.light.panel {
 .btn-action.ghost:hover {
     background: #0d0d0d;
     color: #ffffff;
+}
+
+.btn-action.btn-icon {
+    min-width: 0;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-action.btn-icon svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+    fill: currentColor;
+}
+
+.product-action {
+    gap: 0.4rem;
+    align-items: center;
 }
 
 @keyframes pageEnter {

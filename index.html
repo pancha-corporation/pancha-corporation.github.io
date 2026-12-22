@@ -40,6 +40,73 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@800&display=swap" rel="stylesheet" />
 </head>
 <body class="panel">
+    <noscript>
+        <style>
+            #preloader { display: none !important; }
+            .noscript-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 100000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 2rem;
+                background: #010205;
+                color: #ffffff;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+                text-align: center;
+            }
+            .noscript-card {
+                max-width: 440px;
+            }
+            .noscript-title {
+                font-size: 1.4rem;
+                font-weight: 800;
+                letter-spacing: -0.4px;
+                margin-bottom: 0.7rem;
+            }
+            .noscript-text {
+                font-size: 0.95rem;
+                line-height: 1.55;
+                opacity: 0.7;
+                font-weight: 400;
+            }
+            @media (prefers-color-scheme: light) {
+                .noscript-overlay {
+                    background: #f5f6f8;
+                    color: #1a1c22;
+                }
+            }
+        </style>
+        <div class="noscript-overlay">
+            <div class="noscript-card">
+                <div class="noscript-title">JavaScript required</div>
+                <div class="noscript-text">This site requires JavaScript to work. Please enable JavaScript in your browser settings and reload the page.</div>
+            </div>
+        </div>
+    </noscript>
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var theme = saved;
+                if (theme !== 'light' && theme !== 'dark') {
+                    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+                }
+                if (theme === 'light') document.body.classList.add('light');
+
+                var savedLang = localStorage.getItem('lang');
+                var lang = savedLang;
+                if (lang !== 'en' && lang !== 'ru') {
+                    var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+                    lang = nav.indexOf('ru') === 0 ? 'ru' : 'en';
+                }
+                document.documentElement.lang = lang;
+            } catch (e) {}
+        })();
+    </script>
+
     <div id="preloader">
         <img src="siteicon.webp" alt="Pancha" class="preloader-logo">
         <div class="preloader-spinner"></div>
@@ -188,184 +255,7 @@
                 <div id="page-changelog" class="page-content">
                     <h2 class="content-heading" data-i18n="changelogHeading">Changes / improvements</h2>
                     <p class="content-desc" data-i18n="changelogDesc">Updates and improvements.</p>
-
-                    <div class="changelog-item">
-                        <div class="product-item changelog-card">
-                            <div class="product-info">
-                                <div class="product-header">
-                                    <span class="product-name" data-i18n="siteUpdate">site update</span>
-                                </div>
-                            </div>
-                            <div class="product-action">
-                                <button class="btn-action changelog-toggle-btn">info</button>
-                            </div>
-                        </div>
-
-                        <div class="changelog-log">
-                            <div class="changelog-log-inner">
-                            
-                                <div class="changelog-date-item changelog-item-newyear">
-                                    <div class="changelog-date-header" data-i18n="date15">December 2, 2026</div>
-                                    <div class="log-list-wrap">
-                                        <ul class="log-list">
-                                            <li data-i18n="log15_1">removed - main page</li>
-                                            <li data-i18n="log15_2">added - new year theme</li>
-                                            <li data-i18n="log15_3">fixed - text size</li>
-                                            <li data-i18n="log15_4">added - text hiding</li>
-                                            <li data-i18n="log15_5">reworked - 404 page</li>
-                                            <li data-i18n="log15_6">added - pancha tool 3+ (preview)</li>
-                                            <li data-i18n="log15_7">fixed - some issues with white theme</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <div class="changelog-date-item">
-                                    <div class="changelog-date-header" data-i18n="date14">November 2, 2026</div>
-                                    <div class="log-list-wrap">
-                                        <ul class="log-list">
-                                            <li data-i18n="log14_13">All products have been temporarily moved to GitLab, GitHub will also become available again soon.</li>
-                                            <li data-i18n="log14_1">added - telegram icons</li>
-                                            <li data-i18n="log14_2">added - date display to changelogs</li>
-                                            <li data-i18n="log14_3">added - ability to view product information clicking product icon</li>
-                                            <li data-i18n="log14_4">reworked - mobile version</li>
-                                            <li data-i18n="log14_5">added - release date in product info</li>
-                                            <li data-i18n="log14_6">added - ability to open links directly in contact (click on the text to copy)</li>
-                                            <li data-i18n="log14_8">fixed - localization problems</li>
-                                            <li data-i18n="log14_9">added - programming language icons</li>
-                                            <li data-i18n="log14_10">fixed - some issues with text</li>
-                                            <li data-i18n="log14_11">removed - halloween theme</li>
-                                            <li data-i18n="log14_12">added - preload manager</li>
-                                            <li data-i18n="log14_15">improved - image viewer (lightbox)</li>
-                                            <li data-i18n="log14_16">added - ability to open info by clicking on site update</li>
-                                            <li data-i18n="log14_17">fixed - font issues</li>
-                                            <li data-i18n="log14_18">reworked - downloading</li>
-                                            <li data-i18n="log14_19">fixed - accordion animation speed</li>
-                                            <li data-i18n="log14_20">fixed - active date highlighting</li>
-                                            <li data-i18n="log14_21">reworked - Changelog</li>
-                                            <li data-i18n="log14_22">reworked - main page</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <div class="changelog-date-item changelog-item-halloween">
-                                    <div class="changelog-date-header" data-i18n="date13">October 14, 2026</div>
-                                    <div class="log-list-wrap">
-                                        <ul class="log-list log-list-halloween">
-                                            <li data-i18n="log13_1">added - halloween theme</li>
-                                            <li data-i18n="log13_2">fixed - scrolling in products</li>
-                                            <li data-i18n="log13_3">improved - mobile version</li>
-                                            <li data-i18n="log13_4">fixed - animation in changelog</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <div class="changelog-date-item">
-                                    <div class="changelog-date-header" data-i18n="date12">September 30, 2026</div>
-                                    <div class="log-list-wrap">
-                                        <ul class="log-list">
-                                            <li data-i18n="log12_1">added - Product pages</li>
-                                            <li data-i18n="log12_2">added - Direct download</li>
-                                            <li data-i18n="log12_3">added - Screenshots</li>
-                                            <li data-i18n="log12_4">added - Header</li>
-                                            <li data-i18n="log12_5">added - pancha tool sapphire</li>
-                                            <li data-i18n="log12_6">added - sidebar icons</li>
-                                            <li data-i18n="log12_7">reworked - rounding ppx</li>
-                                            <li data-i18n="log12_8">reworked - color on tab hover</li>
-                                            <li data-i18n="log12_9">reworked - Download to GitHub</li>
-                                            <li data-i18n="log12_10">reworked - Changelog</li>
-                                            <li data-i18n="log12_11">reworked - About us</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <div class="changelog-date-item">
-                                    <div class="changelog-date-header" data-i18n="date11">September 25, 2026</div>
-                                    <div class="log-list-wrap">
-                                        <ul class="log-list">
-                                            <li data-i18n="log2">added - About us.</li>
-                                            <li data-i18n="log3">added - Live telegram channel.</li>
-                                            <li data-i18n="log4">added - Telegram channel.</li>
-                                            <li data-i18n="log5">added - Changelog.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="changelog-item">
-                        <div class="product-item changelog-card">
-                            <div class="product-info">
-                                <div class="product-header">
-                                    <span class="product-name" data-i18n="launcherUpdate">pancha launcher update</span>
-                                </div>
-                            </div>
-                            <div class="product-action">
-                                <button class="btn-action changelog-toggle-btn">info</button>
-                            </div>
-                        </div>
-
-                        <div class="changelog-log">
-                            <div class="changelog-log-inner">
-                                <div class="changelog-date-item">
-                                    <div class="changelog-date-header" data-i18n="launcher_date_new">December 10, 2026</div>
-                                    <div class="log-list-wrap">
-                                        <ul class="log-list">
-                                            <li data-i18n="launcher_new_log1">added - ToolTips</li>
-                                            <li data-i18n="launcher_new_log2">added - opening the website when clicking on the pancha launcher</li>
-                                            <li data-i18n="launcher_new_log3">added - 175 dpi scale</li>
-                                            <li data-i18n="launcher_new_log4">removed - collapse from changelog</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="changelog-date-item">
-                                    <div class="changelog-date-header" data-i18n="launcher_date">November 4, 2026</div>
-                                    <div class="log-list-wrap">
-                                        <ul class="log-list">
-                                            <li data-i18n="launcher_log1">fixed - download issue</li>
-                                            <li data-i18n="launcher_log2">fixed - issues with changelog</li>
-                                            <li data-i18n="launcher_log3">fixed - issues with python checks</li>
-                                            <li data-i18n="launcher_log4">fixed - issues with animation</li>
-                                            <li data-i18n="launcher_log5">fixed - issues with animation</li>
-                                            <li data-i18n="launcher_log6">improved - performance</li>
-                                            <li data-i18n="launcher_log7">added - support for changing dpi scale for changelog</li>
-                                            <li data-i18n="launcher_log8">added - support for changing language for changelog</li>
-                                            <li data-i18n="launcher_log9">added - icon to open repository</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="changelog-item">
-                        <div class="product-item changelog-card">
-                            <div class="product-info">
-                                <div class="product-header">
-                                    <span class="product-name" data-i18n="tool25Update">pancha tool 2.5 update</span>
-                                </div>
-                            </div>
-                            <div class="product-action">
-                                <button class="btn-action changelog-toggle-btn">info</button>
-                            </div>
-                        </div>
-
-                        <div class="changelog-log">
-                            <div class="changelog-log-inner">
-                                <div class="changelog-date-item">
-                                    <div class="changelog-date-header" data-i18n="tool25_date">January 30, 2026</div>
-                                    <div class="log-list-wrap">
-                                        <ul class="log-list">
-                                            <li data-i18n="tool25_log1">fixed - Meowing pancha</li>
-                                            <li data-i18n="tool25_log2">fixed - Meowing xiao</li>
-                                            <li data-i18n="tool25_log3">reworked - ui</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="changelogContent"></div>
                 </div>
 
                 <div id="page-about" class="page-content">
@@ -427,7 +317,8 @@
 
                     <div class="detail-actions-block" id="detailActionsBlock">
                         <div class="detail-actions">
-                            <a href="#" id="detailGithubBtn" target="_blank" rel="noopener" class="btn-action detail-btn" data-i18n="github">GitLab</a>
+                            <a href="#" id="detailGithubBtn" target="_blank" rel="noopener" class="btn-action detail-btn detail-icon-btn" aria-label="GitHub"></a>
+                            <a href="#" id="detailGitlabBtn" target="_blank" rel="noopener" class="btn-action detail-btn detail-icon-btn" aria-label="GitLab"></a>
                             <button type="button" id="detailDownloadBtn" class="btn-action detail-btn" data-i18n="directDownload">Direct download</button>
                         </div>
                         <div class="detail-divider"></div>
@@ -508,6 +399,7 @@
 
     <script src="preloader.js"></script>
     <script src="translations.js"></script>
+    <script src="changelog.js"></script>
     <script src="lightbox.js"></script>
     <script src="script.js"></script>
     <script>
