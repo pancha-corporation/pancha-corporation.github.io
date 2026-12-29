@@ -1,6 +1,94 @@
-const enableNewYearTheme = true;
-const enableHalloweenTheme = false;
-const enableFoundationTheme = false;
+const enableNewYearTheme = null;
+const enableHalloweenTheme = null;
+const enableFoundationTheme = null;
+
+function getActiveSeasonalTheme(date) {
+    const d = date || new Date();
+    const month = d.getMonth() + 1;
+    const day = d.getDate();
+
+    if ((month === 12 && day >= 2) || (month === 1 && day < 15)) return 'snow';
+    if ((month === 10 && day >= 2) || (month === 11 && day < 2)) return 'halloween';
+    if (month === 3 && day >= 25 && day <= 27) return 'foundation';
+    return null;
+}
+
+function isThemeEnabled(theme) {
+    const forced = {
+        snow: enableNewYearTheme,
+        halloween: enableHalloweenTheme,
+        foundation: enableFoundationTheme
+    };
+    if (forced[theme] === true) return true;
+    if (forced[theme] === false) return false;
+    return getActiveSeasonalTheme() === theme;
+}
+
+function findThemeStylesheet(themeName) {
+    const fragment = '/themes/' + themeName + '.css';
+    const links = document.querySelectorAll('link[rel="stylesheet"]');
+    for (let i = 0; i < links.length; i++) {
+        if (links[i].href && links[i].href.indexOf(fragment) !== -1) return links[i];
+    }
+    return null;
+}
+
+function findThemeScript(themeName) {
+    const fragment = '/themes/' + themeName + '.js';
+    const scripts = document.querySelectorAll('script[src]');
+    for (let i = 0; i < scripts.length; i++) {
+        if (scripts[i].src && scripts[i].src.indexOf(fragment) !== -1) return scripts[i];
+    }
+    return null;
+}
+
+function applySeasonalTheme(themeName, active) {
+    const existingCss = findThemeStylesheet(themeName);
+    const existingJs = findThemeScript(themeName);
+    const hasJs = themeName === 'snow' || themeName === 'foundation';
+
+    if (active) {
+        if (!existingCss) {
+            const css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = 'themes/' + themeName + '.css';
+            document.head.appendChild(css);
+        }
+        if (hasJs && !existingJs) {
+            const js = document.createElement('script');
+            js.src = 'themes/' + themeName + '.js';
+            document.body.appendChild(js);
+        }
+        if (themeName === 'halloween') {
+            const menuEmoji = document.querySelector('.sidebar-menu .menu-emoji');
+            if (menuEmoji) menuEmoji.textContent = '🎃';
+        }
+    } else {
+        if (existingCss) existingCss.remove();
+        if (existingJs) existingJs.remove();
+        if (themeName === 'snow') {
+            const el = document.getElementById('snow');
+            if (el) el.remove();
+        }
+        if (themeName === 'foundation') {
+            const el = document.getElementById('confetti');
+            if (el) el.remove();
+        }
+        if (themeName === 'halloween') {
+            const menuEmoji = document.querySelector('.sidebar-menu .menu-emoji');
+            if (menuEmoji) menuEmoji.textContent = '👋';
+        }
+    }
+}
+
+function applySeasonalThemes() {
+    applySeasonalTheme('snow', isThemeEnabled('snow'));
+    applySeasonalTheme('halloween', isThemeEnabled('halloween'));
+    applySeasonalTheme('foundation', isThemeEnabled('foundation'));
+    if (pages.welcome && pages.welcome.classList.contains('active')) {
+        updateWelcomePage();
+    }
+}
 
 function storageGet(key) {
     try {
@@ -16,26 +104,19 @@ function storageSet(key, value) {
     } catch (_) {}
 }
 
-function loadThemeAssets(themeName) {
-    const css = document.createElement('link');
-    css.rel = 'stylesheet';
-    css.href = 'themes/' + themeName + '.css';
-    document.head.appendChild(css);
-
-    if (themeName === 'snow' || themeName === 'foundation') {
-        const js = document.createElement('script');
-        js.src = 'themes/' + themeName + '.js';
-        document.body.appendChild(js);
-    }
+function detectLang() {
+    const saved = storageGet('lang');
+    if (saved === 'en' || saved === 'ru') return saved;
+    const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    if (nav.indexOf('ru') === 0) return 'ru';
+    return 'en';
 }
 
-if (enableNewYearTheme) loadThemeAssets('snow');
-if (enableHalloweenTheme) loadThemeAssets('halloween');
-if (enableFoundationTheme) loadThemeAssets('foundation');
-
-if (enableHalloweenTheme) {
-    const menuEmoji = document.querySelector('.sidebar-menu .menu-emoji');
-    if (menuEmoji) menuEmoji.textContent = '🎃';
+function detectTheme() {
+    const saved = storageGet('theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
+    return 'dark';
 }
 
 const products = [
@@ -120,21 +201,6 @@ const products = [
         directDownload: 'files/kabanlo.zip'
     }
 ];
-
-function detectLang() {
-    const saved = storageGet('lang');
-    if (saved === 'en' || saved === 'ru') return saved;
-    const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-    if (nav.indexOf('ru') === 0) return 'ru';
-    return 'en';
-}
-
-function detectTheme() {
-    const saved = storageGet('theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
-    return 'dark';
-}
 
 let currentLang = detectLang();
 let currentProductIndex = 0;
@@ -295,7 +361,7 @@ function updateWelcomePage() {
     const greetEl = document.getElementById('welcomeGreeting');
     if (!greetEl) return;
 
-    const emoji = enableHalloweenTheme ? '🎃' : '👋';
+    const emoji = isThemeEnabled('halloween') ? '🎃' : '👋';
     greetEl.textContent = `${t[getGreetingKey()]} ${emoji}`;
 }
 
@@ -948,6 +1014,10 @@ setInterval(() => {
     if (pages.welcome && pages.welcome.classList.contains('active')) updateWelcomePage();
 }, 60000);
 
+setInterval(() => {
+    applySeasonalThemes();
+}, 300000);
+
 const hashPage = window.location.hash.slice(1);
 const savedPage = hashPage || storageGet('currentPage');
 const validPages = Object.keys(pages);
@@ -963,5 +1033,7 @@ if (savedPage === 'productDetail') {
     const initialPage = savedPage && validPages.includes(savedPage) ? savedPage : 'welcome';
     showPage(initialPage);
 }
+
+applySeasonalThemes();
 
 document.body.classList.add('ready');
